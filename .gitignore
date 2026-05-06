@@ -1,0 +1,25 @@
+# Build artifacts
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.lib
+*.exp
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+ipch/
+x64/
+x86/
+Debug/
+Release/
+quant_studio/
+
+# Generated data files
+*.csv
+*.txt
+
+# VS 2022 solution user files
+*.vcxproj.user
