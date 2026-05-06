@@ -128,6 +128,110 @@ const int dayInterval = 30;     // Days between points
 - C++20 compiler (GCC 11+, Clang 13+, MSVC 2019+)
 - Standard Library support for `<chrono>` calendar features
 
+---
+
+# Interactive Matrix Calculator
+
+## Overview
+A command-line matrix workspace where matrices are stored by name and can be used in expressions. Missing matrices are created on the spot — just type an operation and if a matrix doesn't exist yet, the program will prompt you to define it.
+
+## Features
+- **Arbitrary sizes** — any `RxC` e.g. `2x5`, `4x3`, `10x10`
+- **Named workspace** — store results under any name and reuse them
+- **Auto-prompt** — reference a matrix that doesn't exist and it asks you to create it inline
+- **Full operation set** — addition, subtraction, multiplication, transpose, inverse, determinant
+- **Compound shortcuts** — OLS, Gram matrix, Projection matrix
+
+## Files
+- `Matrix.h/cpp` — Matrix class with `+`, `-`, `*`, transpose, inverse, determinant, `<<`
+- `Workspace.h/cpp` — Named matrix store and command interpreter
+- `matrix_main.cpp` — Interactive REPL entry point
+
+## Usage
+
+### Compile
+```bash
+cl /std:c++20 /EHsc matrix_main.cpp Matrix.cpp Workspace.cpp /Fe:matrix_main.exe
+```
+
+### Run
+```bash
+./matrix_main.exe
+```
+
+### Commands
+```
+new <name> <RxC>          Create a matrix and enter values
+                           e.g.  new X 3x2
+
+show                      List all matrices in workspace
+show <name>               Print one matrix
+del  <name>               Remove a matrix
+clear                     Remove all matrices
+
+<res> = <A> + <B>         Addition
+<res> = <A> - <B>         Subtraction
+<res> = <A> * <B>         Multiplication
+<res> = transpose <A>     Transpose
+<res> = inverse   <A>     Inverse  (square matrices only)
+det <A>                   Print determinant (square matrices only)
+
+<res> = ols <X> <Y>       OLS coefficients: (X^T X)^-1 X^T Y
+<res> = gram <X>          Gram matrix:       X^T X
+<res> = proj <X>          Projection matrix: X (X^T X)^-1 X^T
+
+help                      Show all commands
+exit                      Quit
+```
+
+### Example Session
+```
+> new A 2x3
+> new B 3x2
+> C = A * B
+> T = transpose A
+> det M
+> beta = ols X Y
+> show
+> show beta
+```
+
+### Auto-prompt Example
+If `A` and `B` don't exist yet, you can still type:
+```
+> C = A * B
+  'A' not found. Enter size (RxC): 2x3
+  Enter 2x3 values for A (row by row):
+    [0][0] = 1  ...
+  A stored.
+  'B' not found. Enter size (RxC): 3x2
+  ...
+C  (2x2):
+  [    58.00     64.00 ]
+  [   139.00    154.00 ]
+```
+
+### OLS Example (Linear Regression)
+```
+> new X 4x2        # design matrix: intercept + predictor
+  1 1
+  1 2
+  1 3
+  1 4
+> new Y 4x1        # response vector
+  2
+  4
+  5
+  4
+> beta = ols X Y   # computes (X^T X)^-1 X^T Y
+beta  (2x1):
+  [     2.00 ]     # intercept
+  [     0.70 ]     # slope
+```
+
+## Requirements
+- C++20 compiler (MSVC 2019+, GCC 11+, Clang 13+)
+
 ## License
 
 This is a demonstration project for educational purposes.
